@@ -134,7 +134,7 @@ export function OrganizersSection() {
   return (
     <section
       id="organizers"
-      className="paper-grain relative overflow-hidden px-4 pb-10 pt-10 text-center"
+      className="paper-grain relative overflow-hidden px-4 pb-8 pt-8 text-center"
       style={{ background: "linear-gradient(180deg, #F8F0E4 0%, #F5E8D2 100%)", color: "#681C2D" }}
       aria-labelledby="organizers-title"
     >
@@ -145,7 +145,7 @@ export function OrganizersSection() {
         <Divider kind="lotus" className="mx-auto mt-2 h-6 w-48" color="#B8893F" />
       </Reveal>
 
-      <div className="relative z-[3] mt-5">
+      <div className="relative z-[3] mt-4">
         <Reveal>
           <h3 className="font-display text-[1.55rem] italic leading-tight">{parents.heading}</h3>
         </Reveal>
@@ -156,7 +156,7 @@ export function OrganizersSection() {
         </div>
       </div>
 
-      <Divider kind="diamonds" className="relative z-[3] mx-auto mt-5 h-5 w-44" color="#B8893F" />
+      <Divider kind="diamonds" className="relative z-[3] mx-auto mt-4 h-5 w-44" color="#B8893F" />
 
       <div className="relative z-[3] mt-4">
         <SiblingRow group={brothers} figures={brotherFigures} />

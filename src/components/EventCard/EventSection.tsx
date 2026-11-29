@@ -43,7 +43,7 @@ export function EventSection({ event, next, afterColor = "#F8F0E4" }: Props) {
     <section
       id={`event-${event.id}`}
       ref={sectionRef}
-      className="paper-grain relative min-h-[100svh] overflow-hidden px-6 pb-32 pt-16 text-center"
+      className="paper-grain relative overflow-hidden px-4 pb-12 pt-10 text-center"
       style={{ background: `linear-gradient(180deg, ${theme.bgFrom} 0%, ${theme.bgTo} 100%)`, color: theme.ink }}
       aria-labelledby={`event-${event.id}-title`}
     >
@@ -55,10 +55,10 @@ export function EventSection({ event, next, afterColor = "#F8F0E4" }: Props) {
         <p className="font-cinzel text-[10.5px] font-medium tracking-[0.34em]" style={{ color: theme.accent }}>
           ✦ {event.tagline.toUpperCase()} ✦
         </p>
-        <p className="mt-2 font-cinzel text-[10px] tracking-[0.3em] opacity-75">
+        <p className="mt-1 font-cinzel text-[10px] tracking-[0.3em] opacity-75">
           CEREMONY {pad2(event.number)} OF {pad2(total)}
         </p>
-        <p lang="hi" className="mt-2 font-deva text-[1.3rem] font-semibold leading-[1.6]" style={{ color: theme.accent }}>
+        <p lang="hi" className="mt-1 font-deva text-[1.3rem] font-semibold leading-[1.6]" style={{ color: theme.accent }}>
           {event.hindi}
         </p>
         <h2
@@ -67,10 +67,10 @@ export function EventSection({ event, next, afterColor = "#F8F0E4" }: Props) {
         >
           {event.name}
         </h2>
-        <Divider kind={theme.divider} className="mx-auto mt-3 h-7 w-60" color={theme.accent} />
+        <Divider kind={theme.divider} className="mx-auto mt-2 h-6 w-52" color={theme.accent} />
       </Reveal>
 
-      <div ref={frameRef} className="relative z-[3] mt-7">
+      <div ref={frameRef} className="relative z-[3] mt-5">
         <WeddingPhotoFrame photo={event.photo} label={`Photo from the ${event.name}`}>
           {Scene && (
             <SceneSvg viewBox={VIEW} className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
@@ -82,13 +82,13 @@ export function EventSection({ event, next, afterColor = "#F8F0E4" }: Props) {
 
       {event.id === "wedding" && <SaptapadiRow />}
 
-      <Reveal className="relative z-[3] mt-9">
+      <Reveal className="relative z-[3] mt-5">
         <p className="mx-auto max-w-[20rem] font-display text-[1.1rem] italic leading-relaxed">{event.description}</p>
       </Reveal>
 
-      <Reveal className="relative z-[3] mt-8" delay={0.05}>
+      <Reveal className="relative z-[3] mt-5" delay={0.05}>
         <div
-          className="mx-auto max-w-[22rem] rounded-3xl px-5 py-6 text-left backdrop-blur-[2px]"
+          className="mx-auto max-w-[22rem] rounded-3xl px-4 py-4 text-left backdrop-blur-[2px]"
           style={{ background: theme.panel, border: `1px solid ${theme.accent2}`, boxShadow: `0 0 0 4px ${theme.accent2}22` }}
         >
           <div className="grid grid-cols-2 gap-4">
@@ -141,12 +141,12 @@ export function EventSection({ event, next, afterColor = "#F8F0E4" }: Props) {
         </div>
       </Reveal>
 
-      <Reveal className="relative z-[3] mt-7 flex flex-col items-center gap-3 min-[420px]:flex-row min-[420px]:justify-center" delay={0.05}>
+      <Reveal className="relative z-[3] mt-5 flex flex-col items-center gap-2 min-[420px]:flex-row min-[420px]:justify-center" delay={0.05}>
         <DirectionsButton venue={venue} variant="gold" />
         <AddToCalendar event={event} variant="outline" style={{ color: theme.ink }} />
       </Reveal>
 
-      <Reveal className="relative z-[3] mt-8" delay={0.05}>
+      <Reveal className="relative z-[3] mt-5" delay={0.05}>
         <button
           type="button"
           onClick={() => scrollToId(next ? `event-${next.id}` : "venue")}

@@ -58,10 +58,10 @@ function VenueDetails({ venue }: { venue: Venue }) {
         <img src={photo} alt={`${venue.name} — venue photograph`} width={800} height={520} loading="lazy" decoding="async" className="aspect-[800/520] w-full object-cover" />
       </div>
 
-      <h3 className="mt-6 text-center font-display text-[1.65rem] italic leading-tight">{venue.name}</h3>
-      <address className="mt-2 text-center font-body text-[0.95rem] not-italic leading-relaxed text-maroon/80">{venueLine(venue)}</address>
+      <h3 className="mt-4 text-center font-display text-[1.65rem] italic leading-tight">{venue.name}</h3>
+      <address className="mt-1 text-center font-body text-[0.95rem] not-italic leading-relaxed text-maroon/80">{venueLine(venue)}</address>
 
-      <div className="mt-6">
+      <div className="mt-4">
         {mapSrc ? (
           <iframe
             title={`Map of ${venue.name}`}
@@ -76,11 +76,11 @@ function VenueDetails({ venue }: { venue: Venue }) {
         )}
       </div>
 
-      <div className="mt-5 flex justify-center">
+      <div className="mt-3 flex justify-center">
         <DirectionsButton venue={venue} variant="gold" />
       </div>
 
-      <dl className="mt-8 space-y-5 font-body text-[0.92rem]">
+      <dl className="mt-5 space-y-3 font-body text-[0.92rem]">
         <div className="flex items-start gap-3.5">
           <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold bg-gold/15 text-gold-deep">
             <CarFront size={18} aria-hidden="true" />
@@ -102,7 +102,7 @@ function VenueDetails({ venue }: { venue: Venue }) {
       </dl>
 
       {hosted.length > 0 && (
-        <div className="mt-8">
+        <div className="mt-5">
           <p className="text-center font-cinzel text-[10px] tracking-[0.3em] text-gold-deep">CEREMONIES AT THIS VENUE</p>
           <ul className="mt-3 flex flex-wrap justify-center gap-2">
             {hosted.map((e) => (
@@ -131,23 +131,23 @@ export function VenueSection() {
   return (
     <section
       id="venue"
-      className="paper-grain relative overflow-hidden px-6 pb-24 pt-20 text-center"
+      className="paper-grain relative overflow-hidden px-4 pb-12 pt-10 text-center"
       style={{ background: "linear-gradient(180deg, #F8F0E4 0%, #EFE3CC 100%)", color: "#681C2D" }}
       aria-labelledby="venue-title"
     >
       <CornerOrnaments />
       <Reveal className="relative z-[3]">
         <p className="font-cinzel text-[11px] tracking-[0.36em] text-gold-deep">VENUE &amp; DIRECTIONS</p>
-        <h2 id="venue-title" className="mt-3 font-display text-[2.1rem] italic leading-[1.15]">
+        <h2 id="venue-title" className="mt-2 font-display text-[2.1rem] italic leading-[1.15]">
           Where We Celebrate
         </h2>
-        <Divider kind="mandala" className="mx-auto mt-3 h-7 w-56" color="#B8893F" />
-        <p className="mx-auto mt-4 flex max-w-[19rem] items-center justify-center gap-2 font-body text-[0.9rem] text-maroon/80">
+        <Divider kind="mandala" className="mx-auto mt-2 h-6 w-48" color="#B8893F" />
+        <p className="mx-auto mt-2 flex max-w-[19rem] items-center justify-center gap-2 font-body text-[0.9rem] text-maroon/80">
           <MapPinned size={16} className="shrink-0 text-gold-deep" aria-hidden="true" /> Different ceremonies, different places — choose a venue below.
         </p>
       </Reveal>
 
-      <div className="relative z-[3] -mx-6 mt-7 overflow-x-auto px-6 pb-2 [scrollbar-width:none]" style={{ WebkitOverflowScrolling: "touch" }}>
+      <div className="relative z-[3] -mx-4 mt-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none]" style={{ WebkitOverflowScrolling: "touch" }}>
         <div role="tablist" aria-label="Venues" className="mx-auto flex w-max gap-2">
           {venues.map((v) => (
             <button
@@ -169,7 +169,7 @@ export function VenueSection() {
         </div>
       </div>
 
-      <div id="venue-panel" role="tabpanel" aria-labelledby={`venue-tab-${active}`} className="relative z-[3] mt-6">
+      <div id="venue-panel" role="tabpanel" aria-labelledby={`venue-tab-${active}`} className="relative z-[3] mt-4">
         <AnimatePresence mode="wait">
           <motion.div key={venue.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35 }}>
             <VenueDetails venue={venue} />

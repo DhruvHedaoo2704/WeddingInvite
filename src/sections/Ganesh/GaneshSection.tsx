@@ -26,7 +26,7 @@ export function GaneshSection({ active }: { active: boolean }) {
     <section
       id="ganesh"
       ref={sectionRef}
-      className="relative overflow-hidden px-5 pb-24 pt-20 text-center text-ivory"
+      className="relative overflow-hidden px-4 pb-12 pt-10 text-center text-ivory"
       style={{ background: "linear-gradient(180deg, #2F0A14 0%, #4A1424 35%, #681C2D 75%, #4A1424 100%)" }}
       aria-labelledby="ganesh-title"
     >
@@ -38,10 +38,10 @@ export function GaneshSection({ active }: { active: boolean }) {
           {blessings.invocation}
         </h2>
         <p className="font-cinzel text-[10px] tracking-[0.4em] text-gold-light/80">GANESH VANDANA</p>
-        <Divider kind="lotus" className="mx-auto mt-3 h-7 w-56" color="#C6A15B" />
+        <Divider kind="lotus" className="mx-auto mt-2 h-6 w-48" color="#C6A15B" />
       </Reveal>
 
-      <div className="relative mt-8">
+      <div className="relative mt-5">
         <ArchFrame aspect="3 / 4" label="Hand-painted illustration of Lord Ganesha seated beside a vintage typewriter, surrounded by lotus flowers and glowing diyas">
           <div className="absolute inset-0 overflow-hidden">
             <motion.img
@@ -72,11 +72,11 @@ export function GaneshSection({ active }: { active: boolean }) {
         </SceneSvg>
       </div>
 
-      <div ref={typeRef} className="mt-6">
+      <div ref={typeRef} className="mt-4">
         <GaneshTypewriter lines={blessings.shloka} active={active && inView} onDone={() => setTyped(true)} />
       </div>
 
-      <div className="mt-12 min-h-[11rem]">
+      <div className="mt-6 min-h-[8rem]">
         <motion.div
           initial={false}
           animate={{ opacity: typed ? 1 : 0, y: typed ? 0 : 16 }}
@@ -86,7 +86,7 @@ export function GaneshSection({ active }: { active: boolean }) {
           <p className="mx-auto max-w-[19rem] font-display text-lg italic leading-relaxed text-ivory/95">{blessings.blessing}</p>
           <button
             type="button"
-            className="btn-gold mt-8"
+            className="btn-gold mt-5"
             tabIndex={typed ? 0 : -1}
             onClick={() => scrollToId("announcement")}
           >

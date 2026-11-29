@@ -22,7 +22,7 @@ export function AnnouncementSection() {
   return (
     <section
       id="announcement"
-      className="paper-grain relative overflow-hidden px-6 pb-20 pt-20 text-center"
+      className="paper-grain relative overflow-hidden px-4 pb-12 pt-10 text-center"
       style={{ background: "linear-gradient(180deg, #F8F0E4 0%, #F4E6D0 55%, #EEDCC1 100%)", color: "#681C2D" }}
       aria-labelledby="announcement-title"
     >
@@ -32,19 +32,19 @@ export function AnnouncementSection() {
 
       <Reveal className="relative z-[3]">
         <p className="font-cinzel text-[11px] font-medium tracking-[0.34em] text-gold-deep">TOGETHER WITH THEIR FAMILIES</p>
-        <h2 id="announcement-title" className="mt-3 font-display text-[2.35rem] font-medium italic leading-[1.1] min-[380px]:text-[2.7rem]">
+        <h2 id="announcement-title" className="mt-2 font-display text-[2.25rem] font-medium italic leading-[1.1] min-[380px]:text-[2.6rem]">
           The Wedding
           <br />
           Celebration
         </h2>
-        <Divider kind="mandala" className="mx-auto mt-3 h-7 w-60" color="#B8893F" />
+        <Divider kind="mandala" className="mx-auto mt-2 h-6 w-52" color="#B8893F" />
       </Reveal>
 
-      <div className="relative z-[3] mt-8">
+      <div className="relative z-[3] mt-5">
         <WeddingPhotoFrame photo={weddingImages.couple.main.src} label={weddingImages.couple.main.alt} />
       </div>
 
-      <Stagger className="relative z-[3] mt-10" delay={0.05}>
+      <Stagger className="relative z-[3] mt-6" delay={0.05}>
         <StaggerItem>
           <p className="font-cinzel text-[1.7rem] font-semibold leading-tight tracking-wide min-[380px]:text-[1.95rem]">{wedding.groomName}</p>
         </StaggerItem>
@@ -57,17 +57,17 @@ export function AnnouncementSection() {
           <p className="font-cinzel text-[1.7rem] font-semibold leading-tight tracking-wide min-[380px]:text-[1.95rem]">{wedding.brideName}</p>
         </StaggerItem>
         <StaggerItem>
-          <Divider kind="diamonds" className="mx-auto mt-5 h-6 w-52" color="#B8893F" />
+          <Divider kind="diamonds" className="mx-auto mt-3 h-5 w-44" color="#B8893F" />
         </StaggerItem>
         <StaggerItem>
-          <div className="relative mx-auto mt-6 max-w-[19rem]">
+          <div className="relative mx-auto mt-4 max-w-[19rem]">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-4 -inset-y-3 rounded-[28px] opacity-70 blur-md"
               style={{ background: "radial-gradient(60% 70% at 50% 50%, rgba(198,161,91,0.45), transparent 72%)" }}
             />
             <div
-              className="relative overflow-hidden rounded-2xl px-4 py-5"
+              className="relative overflow-hidden rounded-2xl px-4 py-3"
               style={{
                 border: "1.5px solid #C6A15B",
                 background: "linear-gradient(160deg, rgba(255,252,244,0.95) 0%, rgba(248,240,228,0.95) 55%, rgba(244,229,199,0.95) 100%)",
@@ -99,7 +99,7 @@ export function AnnouncementSection() {
           </div>
         </StaggerItem>
         <StaggerItem>
-          <ul className="mx-auto mt-5 max-w-xs space-y-3 font-body text-[0.95rem]">
+          <ul className="mx-auto mt-3 max-w-xs space-y-2 font-body text-[0.95rem]">
             <li className="flex items-center justify-center gap-2.5">
               <Clock size={18} className="shrink-0 text-gold-deep" aria-hidden="true" />
               <time dateTime={wedding.time}>{wedding.timeLabel} onwards</time>
@@ -116,12 +116,12 @@ export function AnnouncementSection() {
         </StaggerItem>
       </Stagger>
 
-      <Reveal className="relative z-[3] mt-10" delay={0.1}>
-        <p className="mb-4 font-cinzel text-[10px] tracking-[0.38em] text-gold-deep">COUNTING DOWN TO SHUBH VIVAH</p>
+      <Reveal className="relative z-[3] mt-6" delay={0.1}>
+        <p className="mb-2 font-cinzel text-[10px] tracking-[0.38em] text-gold-deep">COUNTING DOWN TO SHUBH VIVAH</p>
         <Countdown target={target} tone="light" />
       </Reveal>
 
-      <Reveal className="relative z-[3] mt-9 flex flex-col items-center gap-3 min-[420px]:flex-row min-[420px]:justify-center" delay={0.1}>
+      <Reveal className="relative z-[3] mt-5 flex flex-col items-center gap-2 min-[420px]:flex-row min-[420px]:justify-center" delay={0.1}>
         <AddToCalendar event={weddingEvent} variant="gold" />
         <ShareButton variant="outline" style={{ color: "#681C2D" }} />
       </Reveal>

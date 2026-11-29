@@ -17,7 +17,7 @@ import { formatFullDate } from "@/lib/utils";
 function GoldenBloom() {
   const flowers = Array.from({ length: 9 }).map((_, i) => ({ x: 20 + i * 40, i }));
   return (
-    <SceneSvg viewBox="0 0 360 120" className="relative z-[3] mx-auto mt-12 block w-full max-w-[420px]" threshold={0.4}>
+    <SceneSvg viewBox="0 0 360 120" className="relative z-[3] mx-auto mt-7 block w-full max-w-[420px]" threshold={0.4}>
       <path d="M0,70 Q90,30 180,70 T360,70" stroke="#C6A15B" strokeWidth="2" fill="none" pathLength={1} className="anim-draw" style={{ ["--dur" as string]: "2.4s" }} />
       {flowers.map(({ x, i }) => {
         const y = 70 + (i % 2 ? -22 : 14) * (i === 4 ? 0.5 : 1);
@@ -39,7 +39,7 @@ export function ClosingSection() {
   return (
     <section
       id="closing"
-      className="relative overflow-hidden px-6 pb-16 pt-20 text-center text-ivory"
+      className="relative overflow-hidden px-4 pb-10 pt-10 text-center text-ivory"
       style={{ background: "linear-gradient(180deg, #3F0E1B 0%, #2A0A13 55%, #1C0710 100%)" }}
       aria-labelledby="closing-title"
     >
@@ -48,21 +48,21 @@ export function ClosingSection() {
 
       <Reveal className="relative z-[3]">
         <p className="font-cinzel text-[11px] tracking-[0.36em] text-gold-light">{closing.eyebrow}</p>
-        <Divider kind="mandala" className="mx-auto mt-3 h-7 w-56" color="#C6A15B" />
+        <Divider kind="mandala" className="mx-auto mt-2 h-6 w-48" color="#C6A15B" />
       </Reveal>
 
-      <div className="relative z-[3] mt-8">
+      <div className="relative z-[3] mt-5">
         <WeddingPhotoFrame photo={weddingImages.couple.final.src} label={weddingImages.couple.final.alt} />
       </div>
 
-      <Reveal className="relative z-[3] mt-10">
+      <Reveal className="relative z-[3] mt-6">
         <h2 id="closing-title" className="sr-only">
           A journey of love begins
         </h2>
         <p className="mx-auto max-w-[20rem] font-display text-[1.12rem] italic leading-relaxed text-ivory/95">{closing.message}</p>
       </Reveal>
 
-      <Stagger className="relative z-[3] mt-10" delay={0.05}>
+      <Stagger className="relative z-[3] mt-6" delay={0.05}>
         <StaggerItem>
           <p className="font-cinzel text-[1.65rem] font-semibold leading-tight tracking-wide text-gold-light min-[380px]:text-[1.9rem]">{wedding.groomName}</p>
         </StaggerItem>
@@ -75,19 +75,19 @@ export function ClosingSection() {
           <p className="font-cinzel text-[1.65rem] font-semibold leading-tight tracking-wide text-gold-light min-[380px]:text-[1.9rem]">{wedding.brideName}</p>
         </StaggerItem>
         <StaggerItem>
-          <p className="mt-4 font-body text-[0.95rem] text-ivory/90">
+          <p className="mt-2 font-body text-[0.95rem] text-ivory/90">
             <time dateTime={wedding.date}>{formatFullDate(wedding.date)}</time>
           </p>
         </StaggerItem>
         <StaggerItem>
-          <p className="mt-3 font-cinzel text-[10px] tracking-[0.3em] text-gold-light/80">WITH LOVE &amp; BLESSINGS FROM</p>
+          <p className="mt-2 font-cinzel text-[10px] tracking-[0.3em] text-gold-light/80">WITH LOVE &amp; BLESSINGS FROM</p>
           <p className="mt-1.5 font-display text-[1.05rem] italic text-ivory/95">
             {groomFamily.surname} <span className="text-gold">&amp;</span> {brideFamily.surname} Families
           </p>
         </StaggerItem>
       </Stagger>
 
-      <Reveal className="relative z-[3] mt-10 flex flex-col items-center gap-3">
+      <Reveal className="relative z-[3] mt-6 flex flex-col items-center gap-2">
         <ShareButton variant="gold" className="w-full max-w-[18rem]" />
         <WhatsAppButton variant="outline" className="w-full max-w-[18rem] text-gold-light" />
         <button type="button" className="btn-outline w-full max-w-[18rem] text-gold-light" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
@@ -95,7 +95,7 @@ export function ClosingSection() {
         </button>
       </Reveal>
 
-      <Reveal className="relative z-[3] mt-12">
+      <Reveal className="relative z-[3] mt-7">
         <div className="mx-auto w-fit rounded-3xl border border-gold/70 bg-ivory p-4 shadow-2xl">
           <QRCodeSVG value={inviteUrl() || "https://example.com"} size={124} bgColor="#F8F0E4" fgColor="#681C2D" level="M" marginSize={0} title="QR code linking to this wedding invitation" />
         </div>
@@ -104,7 +104,7 @@ export function ClosingSection() {
 
       <GoldenBloom />
 
-      <p className="relative z-[3] mt-6 font-display text-sm italic text-ivory/60">Made with love for {wedding.groomName} &amp; {wedding.brideName}</p>
+      <p className="relative z-[3] mt-4 font-display text-sm italic text-ivory/60">Made with love for {wedding.groomName} &amp; {wedding.brideName}</p>
     </section>
   );
 }

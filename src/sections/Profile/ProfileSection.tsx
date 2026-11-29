@@ -35,7 +35,7 @@ export function ProfileSection({ person, theme }: { person: PersonProfile; theme
     <section
       id={theme.id}
       ref={sectionRef}
-      className="paper-grain relative overflow-hidden px-6 pb-20 pt-20"
+      className="paper-grain relative overflow-hidden px-4 pb-10 pt-10"
       style={{ background: theme.bg, color: theme.ink }}
       aria-labelledby={`${theme.id}-name`}
     >
@@ -58,18 +58,18 @@ export function ProfileSection({ person, theme }: { person: PersonProfile; theme
         </p>
         <h2
           id={`${theme.id}-name`}
-          className="mx-auto mt-3 max-w-full font-cinzel text-[1.4rem] font-semibold leading-tight tracking-normal [overflow-wrap:anywhere] min-[360px]:text-[1.55rem] min-[400px]:text-[1.7rem]"
+          className="mx-auto mt-2 max-w-full font-cinzel text-[1.4rem] font-semibold leading-tight tracking-normal [overflow-wrap:anywhere] min-[360px]:text-[1.55rem] min-[400px]:text-[1.7rem]"
         >
           {person.fullName}
         </h2>
-        <Divider kind="lotus" className="mx-auto mt-3 h-7 w-56" color={theme.dividerColor} />
+        <Divider kind="lotus" className="mx-auto mt-2 h-6 w-48" color={theme.dividerColor} />
       </Reveal>
 
-      <div className="relative z-[3] mt-8">
+      <div className="relative z-[3] mt-5">
         <WeddingPhotoFrame photo={person.portrait} label={`Portrait of ${person.fullName}`} />
       </div>
 
-      <Stagger className="relative z-[3] mx-auto mt-9 max-w-[21rem]" delay={0.05} gap={0.14}>
+      <Stagger className="relative z-[3] mx-auto mt-5 max-w-[21rem] space-y-1" delay={0.05} gap={0.14}>
         <StaggerItem>
           <div className="mx-auto flex items-center justify-center gap-3" aria-hidden="true">
             <span className="h-px w-10" style={{ background: `${theme.accent}80` }} />

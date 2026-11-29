@@ -122,7 +122,7 @@ export function FamiliesSection() {
   return (
     <section
       id="families"
-      className="relative overflow-hidden px-4 pb-10 pt-10 text-ivory"
+      className="relative overflow-hidden px-4 pb-8 pt-8 text-ivory"
       style={{ background: "linear-gradient(180deg, #24382C 0%, #314D3D 50%, #24382C 100%)" }}
       aria-labelledby="families-title"
     >
@@ -134,15 +134,15 @@ export function FamiliesSection() {
         <h2 id="families-title" className="mx-auto max-w-[18rem] font-cinzel text-[1.25rem] font-semibold leading-relaxed tracking-[0.18em] text-gold-light min-[380px]:text-[1.4rem]">
           {familiesCopy.eyebrow}
         </h2>
-        <Divider kind="rose" className="mx-auto mt-3 h-7 w-56" color="#C6A15B" />
+        <Divider kind="rose" className="mx-auto mt-2 h-6 w-48" color="#C6A15B" />
       </Reveal>
 
-      <div className="mt-6 space-y-7">
+      <div className="mt-4 space-y-4">
         <FamilyBlock family={groomFamily} />
         <FamilyBlock family={brideFamily} />
       </div>
 
-      <Reveal className="relative z-[3] mt-8 text-center">
+      <Reveal className="relative z-[3] mt-5 text-center">
         <Divider kind="lotus" className="mx-auto mb-2 h-6 w-44" color="#C6A15B" />
         <p className="mx-auto max-w-[19rem] font-display text-lg italic leading-relaxed text-ivory/95">{familiesCopy.blessing}</p>
       </Reveal>
