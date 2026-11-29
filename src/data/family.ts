@@ -1,0 +1,119 @@
+/**
+ * CENTRAL FAMILY DATA
+ * All family information lives here — components never hardcode names.
+ * Any field left as "" is simply hidden on the website (never shown as
+ * "Not Provided"), so it can be filled in later without redesigning anything.
+ */
+
+export interface Family {
+  side: "groom" | "bride";
+  heading: string;
+  surname: string;
+  father: string;
+  /** "" = not provided yet (hidden on the website) */
+  mother: string;
+  /** "" = not provided yet (hidden on the website) */
+  residence: string;
+}
+
+/* ------------------------------------------------------------------ */
+/* Organizers — the families behind the celebration                    */
+/* ------------------------------------------------------------------ */
+
+export interface OrganizerMember {
+  /** "" = not provided yet (the name is hidden on the website) */
+  name: string;
+  relation?: string;
+  /** OPTIONAL portrait, e.g. "/images/organizers/father.webp". Empty = illustrated portrait */
+  photo?: string;
+}
+
+export interface OrganizerGroup {
+  id: string;
+  heading: string;
+  subheading?: string;
+  members: OrganizerMember[];
+  /** Minimum number of portrait slots to render (e.g. 3 brothers) */
+  slots?: number;
+}
+
+export interface WeddingFamilyData {
+  groom: {
+    name: string;
+    surname: string;
+    father: string;
+    mother: string;
+    residence: string;
+  };
+  bride: {
+    name: string;
+    surname: string;
+    father: string;
+    mother: string;
+    residence: string;
+  };
+  organizers: {
+    parents: OrganizerGroup;
+    brothers: OrganizerGroup;
+  };
+}
+
+export const weddingFamily: WeddingFamilyData = {
+  groom: {
+    name: "Rahul Barapatre",
+    surname: "Barapatre",
+    father: "Ashok Ji Barapatre",
+    mother: "Sangeeta Barapatre",
+    residence: "",
+  },
+  bride: {
+    name: "Nisha Dhakate",
+    surname: "Dhakate",
+    father: "Dhanraj Dhakate",
+    mother: "",
+    residence: "",
+  },
+  organizers: {
+    parents: {
+      id: "parents",
+      heading: "Our Parents",
+      members: [
+        { name: "Ashok Ji Barapatre", relation: "Father" },
+        { name: "Sangeeta Barapatre", relation: "Mother" },
+      ],
+    },
+    brothers: {
+      id: "brothers",
+      heading: "Brothers",
+      slots: 3,
+      members: [],
+    },
+  },
+};
+
+/* ------------------------------------------------------------------ */
+/* Derived views used by the "Our Families" section                    */
+/* ------------------------------------------------------------------ */
+
+export const groomFamily: Family = {
+  side: "groom",
+  heading: "The Groom's Family",
+  surname: weddingFamily.groom.surname,
+  father: weddingFamily.groom.father,
+  mother: weddingFamily.groom.mother,
+  residence: weddingFamily.groom.residence,
+};
+
+export const brideFamily: Family = {
+  side: "bride",
+  heading: "The Bride's Family",
+  surname: weddingFamily.bride.surname,
+  father: weddingFamily.bride.father,
+  mother: weddingFamily.bride.mother,
+  residence: weddingFamily.bride.residence,
+};
+
+export const familiesCopy = {
+  eyebrow: "TWO FAMILIES, ONE BEAUTIFUL JOURNEY",
+  blessing: "With the blessings of our beloved parents and family members.",
+};
