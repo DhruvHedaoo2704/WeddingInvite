@@ -122,7 +122,7 @@ export function FamiliesSection() {
   return (
     <section
       id="families"
-      className="relative overflow-hidden px-4 pb-8 pt-8 text-ivory"
+      className="relative overflow-hidden px-4 pb-15 pt-8 text-ivory"
       style={{ background: "linear-gradient(180deg, #24382C 0%, #314D3D 50%, #24382C 100%)" }}
       aria-labelledby="families-title"
     >

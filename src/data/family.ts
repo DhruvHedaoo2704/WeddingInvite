@@ -24,7 +24,7 @@ export interface OrganizerMember {
   /** "" = not provided yet (the name is hidden on the website) */
   name: string;
   relation?: string;
-  /** OPTIONAL portrait, e.g. "/images/organizers/father.webp". Empty = illustrated portrait */
+  /** Portrait path relative to public/, e.g. "/images/events/organizer-father.webp". */
   photo?: string;
 }
 
@@ -78,15 +78,19 @@ export const weddingFamily: WeddingFamilyData = {
       id: "parents",
       heading: "Our Parents",
       members: [
-        { name: "Ashok Ji Barapatre", relation: "Father" },
-        { name: "Sangeeta Barapatre", relation: "Mother" },
+        { name: "Ashok Ji Barapatre", relation: "Father", photo: "/images/events/organizer-father.webp" },
+        { name: "Sangeeta Barapatre", relation: "Mother", photo: "/images/events/organizer-mother.webp" },
       ],
     },
     brothers: {
       id: "brothers",
       heading: "Brothers",
       slots: 3,
-      members: [],
+      members: [
+        { name: "", photo: "/images/events/organizer-brother-1.webp" },
+        { name: "", photo: "/images/events/organizer-brother-2.webp" },
+        { name: "", photo: "/images/events/organizer-brother-3.webp" },
+      ],
     },
   },
 };

@@ -15,9 +15,9 @@ import { inviteUrl } from "@/lib/share";
 import { AnnouncementSection } from "@/sections/Announcement/AnnouncementSection";
 import { BrideSection } from "@/sections/Bride/BrideSection";
 import { ClosingSection } from "@/sections/Closing/ClosingSection";
+import { DeveloperShowcaseSection } from "@/sections/DeveloperShowcase/DeveloperShowcaseSection";
 import { EventsSection } from "@/sections/Events/EventsSection";
 import { FamiliesSection } from "@/sections/Families/FamiliesSection";
-import { GallerySection } from "@/sections/Gallery/GallerySection";
 import { GaneshSection } from "@/sections/Ganesh/GaneshSection";
 import { GroomSection } from "@/sections/Groom/GroomSection";
 import { OpeningSection } from "@/sections/Opening/OpeningSection";
@@ -97,9 +97,9 @@ export default function App() {
               <FamiliesSection />
               <EventsSection />
               <VenueSection />
-              <GallerySection />
               <OrganizersSection />
               <ClosingSection />
+              <DeveloperShowcaseSection />
             </main>
           )}
         </div>

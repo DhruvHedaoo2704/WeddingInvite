@@ -15,7 +15,6 @@ export const navSections = [
   { id: "families", label: "Our Families" },
   { id: "events", label: "Celebrations" },
   { id: "venue", label: "Venue & Directions" },
-  { id: "gallery", label: "Gallery" },
   { id: "organizers", label: "Family Organizers" },
   { id: "closing", label: "With Love" },
 ] as const;

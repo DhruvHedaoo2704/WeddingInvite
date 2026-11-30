@@ -5,11 +5,9 @@ import { DirectionsButton } from "@/components/Actions/Actions";
 import { CornerOrnaments } from "@/components/Decor/CornerOrnaments";
 import { Divider } from "@/components/Decor/Dividers";
 import { Reveal } from "@/components/ui/Reveal";
-import { events } from "@/data/events";
 import { venues, type Venue } from "@/data/venues";
 import { embedUrl, venueLine } from "@/lib/maps";
 import { makePlaceholder } from "@/lib/placeholderArt";
-import { formatShortDate, scrollToId } from "@/lib/utils";
 import { cn } from "@/utils/cn";
 
 const tints: Record<string, [string, string]> = {
@@ -50,8 +48,6 @@ function VenueDetails({ venue }: { venue: Venue }) {
       makePlaceholder({ w: 800, h: 520, from: (tints[venue.id] ?? tints["wedding-venue"])[0], to: (tints[venue.id] ?? tints["wedding-venue"])[1], motif: "arch", label: venue.label }),
     [venue]
   );
-  const hosted = events.filter((e) => e.venueId === venue.id);
-
   return (
     <div className="text-left">
       <div className="overflow-hidden rounded-3xl border-2 border-gold shadow-xl">
@@ -83,42 +79,15 @@ function VenueDetails({ venue }: { venue: Venue }) {
       <dl className="mt-5 space-y-3 font-body text-[0.92rem]">
         <div className="flex items-start gap-3.5">
           <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold bg-gold/15 text-gold-deep">
-            <CarFront size={18} aria-hidden="true" />
-          </span>
-          <div>
-            <dt className="font-cinzel text-[10px] tracking-[0.26em] text-gold-deep">PARKING</dt>
-            <dd className="mt-0.5 leading-snug text-maroon-deep/90">{venue.parking}</dd>
-          </div>
-        </div>
-        <div className="flex items-start gap-3.5">
-          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold bg-gold/15 text-gold-deep">
             <BedDouble size={18} aria-hidden="true" />
           </span>
           <div>
-            <dt className="font-cinzel text-[10px] tracking-[0.26em] text-gold-deep">NEARBY ACCOMMODATION</dt>
+            <dt className="font-cinzel text-[10px] tracking-[0.26em] text-gold-deep">NEARBY LANDMARK</dt>
             <dd className="mt-0.5 leading-snug text-maroon-deep/90">{venue.accommodation}</dd>
           </div>
         </div>
       </dl>
 
-      {hosted.length > 0 && (
-        <div className="mt-5">
-          <p className="text-center font-cinzel text-[10px] tracking-[0.3em] text-gold-deep">CEREMONIES AT THIS VENUE</p>
-          <ul className="mt-3 flex flex-wrap justify-center gap-2">
-            {hosted.map((e) => (
-              <li key={e.id}>
-                <button
-                  type="button"
-                  onClick={() => scrollToId(`event-${e.id}`)}
-                  className="min-h-10 rounded-full border border-gold/70 bg-white/50 px-3.5 font-body text-[0.78rem] text-maroon transition hover:bg-gold/20"
-                >
-                  {e.name.split("—")[0].trim()} · {formatShortDate(e.date)}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </div>
   );
 }

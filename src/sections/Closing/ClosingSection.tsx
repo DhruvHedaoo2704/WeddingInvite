@@ -1,7 +1,6 @@
 import { ArrowUp } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { ShareButton, WhatsAppButton } from "@/components/Actions/Actions";
-import { WeddingPhotoFrame } from "@/components/EventCard/WeddingPhotoFrame";
 import { Divider } from "@/components/Decor/Dividers";
 import { Lotus, Marigold, Rose } from "@/components/Decor/Flora";
 import { FloatingParticles } from "@/components/Decor/FloatingParticles";
@@ -9,7 +8,6 @@ import { SceneSvg } from "@/components/Decor/SceneSvg";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { brideFamily, groomFamily } from "@/data/family";
 import { closing, wedding } from "@/data/wedding";
-import { weddingImages } from "@/data/weddingImages";
 import { inviteUrl } from "@/lib/share";
 import { formatFullDate } from "@/lib/utils";
 
@@ -50,10 +48,6 @@ export function ClosingSection() {
         <p className="font-cinzel text-[11px] tracking-[0.36em] text-gold-light">{closing.eyebrow}</p>
         <Divider kind="mandala" className="mx-auto mt-2 h-6 w-48" color="#C6A15B" />
       </Reveal>
-
-      <div className="relative z-[3] mt-5">
-        <WeddingPhotoFrame photo={weddingImages.couple.final.src} label={weddingImages.couple.final.alt} />
-      </div>
 
       <Reveal className="relative z-[3] mt-6">
         <h2 id="closing-title" className="sr-only">
@@ -105,6 +99,8 @@ export function ClosingSection() {
       <GoldenBloom />
 
       <p className="relative z-[3] mt-4 font-display text-sm italic text-ivory/60">Made with love for {wedding.groomName} &amp; {wedding.brideName}</p>
+
+      
     </section>
   );
 }
