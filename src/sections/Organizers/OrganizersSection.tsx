@@ -4,23 +4,28 @@ import { useInView } from "react-intersection-observer";
 import { Divider } from "@/components/Decor/Dividers";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { weddingFamily, type OrganizerGroup, type OrganizerMember } from "@/data/family";
+import { weddingImages } from "@/data/weddingImages";
 
-const circleStyle = (size: number) => ({
+const portraitStyle = (size: number, height: number) => ({
   width: size,
-  height: size,
+  height,
   background: "radial-gradient(circle at 50% 30%, #FFF8E6 0%, #F5E3B4 62%, #E9CD8E 100%)",
   boxShadow: "0 14px 28px -10px rgba(104,28,45,0.4), inset 0 0 0 3px rgba(255,255,255,0.35)",
 });
 
-/** Circular portrait — shows the supplied photo or an empty frame until one is available. */
+/** Portrait frame — shows the supplied photo or an empty frame until one is available. */
 function PortraitCircle({
   member,
   size,
+  height = size,
+  ellipse = false,
   mask = true,
   delay = 0,
 }: {
   member?: OrganizerMember;
   size: number;
+  height?: number;
+  ellipse?: boolean;
   mask?: boolean;
   delay?: number;
 }) {
@@ -39,18 +44,18 @@ function PortraitCircle({
   ) : null;
   if (!mask) {
     return (
-      <div ref={ref} className={cls} style={circleStyle(size)}>
+      <div ref={ref} className={cls} style={portraitStyle(size, height)}>
         {image}
       </div>
     );
   }
   return (
-    <div ref={ref} className="relative" style={{ width: size, height: size }}>
+    <div ref={ref} className="relative" style={{ width: size, height }}>
       <motion.div
         className={`${cls} absolute inset-0`}
-        style={circleStyle(size)}
-        initial={{ clipPath: "circle(0% at 50% 50%)", opacity: 0 }}
-        animate={inView ? { clipPath: "circle(100% at 50% 50%)", opacity: 1 } : undefined}
+        style={portraitStyle(size, height)}
+        initial={{ clipPath: ellipse ? "ellipse(0% 0% at 50% 50%)" : "circle(0% at 50% 50%)", opacity: 0 }}
+        animate={inView ? { clipPath: ellipse ? "ellipse(50% 50% at 50% 50%)" : "circle(100% at 50% 50%)", opacity: 1 } : undefined}
         transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
       >
         {image}
@@ -63,17 +68,21 @@ function PortraitCircle({
 function Portrait({
   member,
   size,
+  height = size,
+  ellipse = false,
   mask = true,
   delay = 0,
 }: {
   member?: OrganizerMember;
   size: number;
+  height?: number;
+  ellipse?: boolean;
   mask?: boolean;
   delay?: number;
 }) {
   return (
     <div className="flex flex-col items-center">
-      <PortraitCircle member={member} size={size} mask={mask} delay={delay} />
+      <PortraitCircle member={member} size={size} height={height} ellipse={ellipse} mask={mask} delay={delay} />
       {member?.name && (
         <p className="mt-3 max-w-[9rem] text-center font-display text-[1.02rem] italic leading-tight">{member.name}</p>
       )}
@@ -108,6 +117,11 @@ function SiblingRow({ group }: { group: OrganizerGroup }) {
 /** SECTION — The families behind the celebration (organizers). */
 export function OrganizersSection() {
   const { parents, brothers } = weddingFamily.organizers;
+  const parentsPortrait: OrganizerMember = {
+    name: parents.members.map((member) => member.name).filter(Boolean).join(" & "),
+    relation: "Groom's Parents",
+    photo: weddingImages.family.groom.src,
+  };
 
   return (
     <section
@@ -127,10 +141,8 @@ export function OrganizersSection() {
         <Reveal>
           <h3 className="font-display text-[1.55rem] italic leading-tight">{parents.heading}</h3>
         </Reveal>
-        <div className="mt-3 flex items-start justify-center gap-4 min-[380px]:gap-6">
-          {parents.members.map((member, i) => (
-            <Portrait key={member.name || i} member={member} size={124} delay={i * 0.25} />
-          ))}
+        <div className="mt-3 flex justify-center">
+          <Portrait member={parentsPortrait} size={180} height={240} ellipse />
         </div>
       </div>
 
