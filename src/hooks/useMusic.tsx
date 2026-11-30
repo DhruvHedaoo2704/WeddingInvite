@@ -27,21 +27,33 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const ensureHowl = useCallback(async (): Promise<Howl> => {
     if (howl.current) return howl.current;
     const custom = wedding.musicUrl;
-    const src = custom || (await createAmbientWavUrl());
+    let customAvailable = false;
+    if (custom) {
+      try {
+        const response = await fetch(custom, { method: "HEAD" });
+        customAvailable = response.ok;
+        if (!response.ok && response.status !== 404) {
+          console.warn(`Optional music file returned HTTP ${response.status}; using the built-in score.`);
+        }
+      } catch (error) {
+        console.warn("Unable to check the optional music file; using the built-in score.", error);
+      }
+    }
+    const useCustom = Boolean(custom && customAvailable);
+    const src = useCustom && custom ? custom : await createAmbientWavUrl();
     if (howl.current) return howl.current; // created while we were waiting
     howl.current = new Howl({
       src: [src],
-      format: custom ? undefined : ["wav"],
+      format: useCustom ? ["mp3"] : ["wav"],
       loop: true,
       volume: 0,
-      html5: Boolean(custom),
+      html5: useCustom,
     });
     return howl.current;
   }, []);
 
   // Pre-render the synthesized score (in small slices) while the envelope idles.
   useEffect(() => {
-    if (wedding.musicUrl) return;
     const id = window.setTimeout(() => void createAmbientWavUrl(), 900);
     return () => window.clearTimeout(id);
   }, []);

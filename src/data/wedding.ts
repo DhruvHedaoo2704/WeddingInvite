@@ -23,8 +23,8 @@ export const wedding = {
   /** Wedding venue (resolved from src/data/venues.ts) */
   venueId: "wedding-venue",
 
-  /** Optional: add a real file (e.g. "/audio/shehnai.mp3") to replace the built-in ambient score */
-  musicUrl: "",
+  /** Add public/audio/music.mp3 to use it; otherwise the built-in ambient score plays */
+  musicUrl: "/audio/music.mp3",
 
   /** Public URL of the deployed invitation (used by the QR code). Empty = current page URL */
   siteUrl: "",

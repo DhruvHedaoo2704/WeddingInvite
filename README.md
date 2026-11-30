@@ -44,7 +44,7 @@ The opening couple portrait (announcement), Meet the Groom, Meet the Bride and t
 
 ## Music
 
-A soft ambient raag-style score is synthesised in the browser (no audio file needed) and managed with Howler. It starts only after the guest taps the envelope (or the floating player) and never restarts on navigation. To use your own track, set `musicUrl` in `src/data/wedding.ts` (e.g. `/audio/shehnai.mp3`, placed in `public/audio/`).
+A soft ambient raag-style score is synthesised in the browser (no audio file needed) and managed with Howler. It starts only after the guest taps the envelope (or the floating player) and never restarts on navigation. To use your own track, upload/ copy your MP3 to **`public/audio/music.mp3`**. The app checks for that file and uses it automatically; until it is present, the built-in ambient score is used. The upload folder is `public/audio/` and the browser URL is `/audio/music.mp3`.
 
 ## Develop / build / deploy
 
