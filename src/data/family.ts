@@ -55,6 +55,7 @@ export interface WeddingFamilyData {
   organizers: {
     parents: OrganizerGroup;
     brothers: OrganizerGroup;
+    sisters: OrganizerGroup;
   };
 }
 
@@ -87,9 +88,19 @@ export const weddingFamily: WeddingFamilyData = {
       heading: "Brothers",
       slots: 3,
       members: [
-        { name: "", photo: "/images/events/organizer-brother-1.webp" },
-        { name: "", photo: "/images/events/organizer-brother-2.webp" },
-        { name: "", photo: "/images/events/organizer-brother-3.webp" },
+        { name: "Rohit Barapatre", photo: "/images/events/organizer-brother-2.webp" },
+        { name: "Netin Barapatre", photo: "/images/events/organizer-brother-3.webp" },
+        { name: "Dhruv Hedaoo", photo: "/images/events/organizer-brother-1.webp" },
+      ],
+    },
+    sisters: {
+      id: "sisters",
+      heading: "Sisters",
+      slots: 3,
+      members: [
+        { name: "Prachi Hedau" },
+        { name: "Dhara Hedaoo" },
+        { name: "Bhumi Hedau" },
       ],
     },
   },

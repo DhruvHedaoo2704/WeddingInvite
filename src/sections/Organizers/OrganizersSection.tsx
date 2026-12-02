@@ -106,7 +106,11 @@ function SiblingRow({ group }: { group: OrganizerGroup }) {
       <Stagger className="mt-3 flex items-start justify-center gap-2 min-[380px]:gap-4" delay={0.1} gap={0.18}>
         {slots.map((member, i) => (
           <StaggerItem key={`${group.id}-${i}`}>
-            <Portrait member={member} size={78} mask={false} />
+            {member.photo ? (
+              <Portrait member={member} size={78} mask={false} />
+            ) : (
+              <p className="max-w-[9rem] pt-3 text-center font-display text-[1.02rem] italic leading-tight">{member.name}</p>
+            )}
           </StaggerItem>
         ))}
       </Stagger>
@@ -116,7 +120,7 @@ function SiblingRow({ group }: { group: OrganizerGroup }) {
 
 /** SECTION — The families behind the celebration (organizers). */
 export function OrganizersSection() {
-  const { parents, brothers } = weddingFamily.organizers;
+  const { parents, brothers, sisters } = weddingFamily.organizers;
   const parentsPortrait: OrganizerMember = {
     name: parents.members.map((member) => member.name).filter(Boolean).join(" & "),
     relation: "Groom's Parents",
@@ -150,6 +154,9 @@ export function OrganizersSection() {
 
       <div className="relative z-[3] mt-4">
         <SiblingRow group={brothers} />
+      </div>
+      <div className="relative z-[3] mt-4">
+        <SiblingRow group={sisters} />
       </div>
     </section>
   );
