@@ -1,21 +1,13 @@
-import { BedDouble, CarFront, MapPinned } from "lucide-react";
+import { BedDouble, MapPinned } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { DirectionsButton } from "@/components/Actions/Actions";
 import { CornerOrnaments } from "@/components/Decor/CornerOrnaments";
 import { Divider } from "@/components/Decor/Dividers";
 import { Reveal } from "@/components/ui/Reveal";
 import { venues, type Venue } from "@/data/venues";
 import { embedUrl, venueLine } from "@/lib/maps";
-import { makePlaceholder } from "@/lib/placeholderArt";
 import { cn } from "@/utils/cn";
-
-const tints: Record<string, [string, string]> = {
-  "wedding-venue": ["#8A1C30", "#3F0E1B"],
-  "bride-home": ["#F3DCD3", "#D6A59F"],
-  "groom-home": ["#DCE8C6", "#A9C389"],
-  "reception-venue": ["#F8EBD0", "#D9B567"],
-};
 
 function MapPlaceholder() {
   return (
@@ -42,18 +34,8 @@ function MapPlaceholder() {
 
 function VenueDetails({ venue }: { venue: Venue }) {
   const mapSrc = embedUrl(venue);
-  const photo = useMemo(
-    () =>
-      venue.photo ??
-      makePlaceholder({ w: 800, h: 520, from: (tints[venue.id] ?? tints["wedding-venue"])[0], to: (tints[venue.id] ?? tints["wedding-venue"])[1], motif: "arch", label: venue.label }),
-    [venue]
-  );
   return (
     <div className="text-left">
-      <div className="overflow-hidden rounded-3xl border-2 border-gold shadow-xl">
-        <img src={photo} alt={`${venue.name} — venue photograph`} width={800} height={520} loading="lazy" decoding="async" className="aspect-[800/520] w-full object-cover" />
-      </div>
-
       <h3 className="mt-4 text-center font-display text-[1.65rem] italic leading-tight">{venue.name}</h3>
       <address className="mt-1 text-center font-body text-[0.95rem] not-italic leading-relaxed text-maroon/80">{venueLine(venue)}</address>
 
@@ -116,8 +98,8 @@ export function VenueSection() {
         </p>
       </Reveal>
 
-      <div className="relative z-[3] -mx-4 mt-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none]" style={{ WebkitOverflowScrolling: "touch" }}>
-        <div role="tablist" aria-label="Venues" className="mx-auto flex w-max gap-2">
+      <div className="relative z-[3] mx-auto mt-4 max-w-xl px-1 pb-1">
+        <div role="tablist" aria-label="Venues" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {venues.map((v) => (
             <button
               key={v.id}
@@ -128,7 +110,7 @@ export function VenueSection() {
               aria-controls="venue-panel"
               onClick={() => setActive(v.id)}
               className={cn(
-                "min-h-11 whitespace-nowrap rounded-full border px-4 font-cinzel text-[0.74rem] font-semibold tracking-[0.1em] transition",
+                "min-h-11 rounded-full border px-2 py-2 font-cinzel text-[0.7rem] font-semibold tracking-[0.06em] transition sm:px-3 sm:text-[0.74rem] sm:tracking-[0.1em]",
                 active === v.id ? "border-maroon bg-maroon text-ivory shadow-md" : "border-gold/70 bg-white/50 text-maroon"
               )}
             >
