@@ -85,7 +85,7 @@ export const events: WeddingEvent[] = [
     timeLabel: "1:00 PM",
     durationHours: 4,
     photo: "/images/events/mehandi.webp",
-    venueId: "bride-home",
+    venueId: "groom-home",
     description:
       "A little henna, a lot of laughter, and countless memories. Join us as we paint this beautiful celebration with colours of love.",
     dressCode: "Mehendi green, pastel yellow & florals",
@@ -144,7 +144,7 @@ export const events: WeddingEvent[] = [
     time: "17:00",
     timeLabel: "5:00 PM",
     durationHours: 2,
-    venueId: "wedding-venue",
+    venueId: "groom-home",
     description: "Seeking divine blessings as we prepare for the sacred wedding ceremony.",
     dressCode: "Marigold, saffron & festive ethnic wear",
     theme: {
@@ -174,7 +174,7 @@ export const events: WeddingEvent[] = [
     timeLabel: "11:00 AM",
     durationHours: 3,
     photo: "/images/events/shagun.webp",
-    venueId: "wedding-venue",
+    venueId: "bride-home",
     description: "A celebration of love, blessings and beautiful traditions.",
     dressCode: "Royal red, gold & ivory",
     theme: {
@@ -204,7 +204,7 @@ export const events: WeddingEvent[] = [
     timeLabel: "6:00 PM",
     photo: "/images/events/haldi.webp",
     durationHours: 3,
-    venueId: "wedding-venue",
+    venueId: "groom-home",
     description: "Wrapped in the golden glow of Haldi, surrounded by blessings, laughter and love.",
     dressCode: "Haldi yellow & marigold orange (clothes you don't mind splashing!)",
     theme: {

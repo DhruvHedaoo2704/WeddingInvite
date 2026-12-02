@@ -11,6 +11,8 @@ export const wedding = {
 
   groomName: "Rahul Barapatre",
   brideName: "Nisha Dhakate",
+  groomNickname: "Chetan",
+  brideNickname: "Ranu",
 
   /** Main wedding ceremony (Shubh Vivah) — YYYY-MM-DD and 24h HH:mm */
   date: "2027-01-01",

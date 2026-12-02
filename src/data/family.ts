@@ -64,14 +64,14 @@ export const weddingFamily: WeddingFamilyData = {
     surname: "Barapatre",
     father: "Ashok Ji Barapatre",
     mother: "Sangeeta Barapatre",
-    residence: "",
+    residence: "Ward no. 11, near Ganesh Mandir, Lodikheda, Tehsil Sausar, District Pandhurna, Madhya Pradesh",
   },
   bride: {
     name: "Nisha Dhakate",
     surname: "Dhakate",
     father: "Dhanraj Dhakate",
     mother: "",
-    residence: "",
+    residence: "Ward no. 10, Tehsil Sausar, District Pandhurna, Madhya Pradesh",
   },
   organizers: {
     parents: {

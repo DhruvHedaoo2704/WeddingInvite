@@ -59,6 +59,7 @@ export function ClosingSection() {
       <Stagger className="relative z-[3] mt-6" delay={0.05}>
         <StaggerItem>
           <p className="font-cinzel text-[1.65rem] font-semibold leading-tight tracking-wide text-gold-light min-[380px]:text-[1.9rem]">{wedding.groomName}</p>
+          <p className="mt-1 font-display text-[1.05rem] italic text-gold-light/90">({wedding.groomNickname})</p>
         </StaggerItem>
         <StaggerItem>
           <p className="font-display text-4xl italic leading-none text-gold" aria-label="and">
@@ -67,6 +68,7 @@ export function ClosingSection() {
         </StaggerItem>
         <StaggerItem>
           <p className="font-cinzel text-[1.65rem] font-semibold leading-tight tracking-wide text-gold-light min-[380px]:text-[1.9rem]">{wedding.brideName}</p>
+          <p className="mt-1 font-display text-[1.05rem] italic text-gold-light/90">({wedding.brideNickname})</p>
         </StaggerItem>
         <StaggerItem>
           <p className="mt-2 font-body text-[0.95rem] text-ivory/90">

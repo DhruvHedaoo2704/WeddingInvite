@@ -35,10 +35,12 @@ function DesktopAside() {
         <p className="relative font-cinzel text-xs tracking-[0.4em] text-gold-light">YOU ARE INVITED</p>
         <p className="relative font-display text-3xl italic leading-snug">
           {wedding.groomName}
+          <span className="mt-1 block text-lg text-gold-light/90">({wedding.groomNickname})</span>
           <br />
           <span className="text-gold">&amp;</span>
           <br />
           {wedding.brideName}
+          <span className="mt-1 block text-lg text-gold-light/90">({wedding.brideNickname})</span>
         </p>
         <div className="relative rounded-2xl border border-gold/70 bg-ivory p-3">
           <QRCodeSVG value={inviteUrl() || "https://example.com"} size={112} bgColor="#F8F0E4" fgColor="#681C2D" marginSize={0} title="QR code to open this invitation on your phone" />

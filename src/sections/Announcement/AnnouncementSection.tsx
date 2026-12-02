@@ -1,7 +1,6 @@
 import { CalendarDays, Clock } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import { useMemo } from "react";
-import { WeddingPhotoFrame } from "@/components/EventCard/WeddingPhotoFrame";
 import { Countdown } from "@/components/Countdown/Countdown";
 import { AddToCalendar, ShareButton } from "@/components/Actions/Actions";
 import { CornerOrnaments } from "@/components/Decor/CornerOrnaments";
@@ -11,7 +10,6 @@ import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { weddingEvent } from "@/data/events";
 import { getVenue } from "@/data/venues";
 import { wedding } from "@/data/wedding";
-import { weddingImages } from "@/data/weddingImages";
 import { eventStart, formatFullDate } from "@/lib/utils";
 
 /** SECTION 03 — Wedding announcement with live countdown. */
@@ -40,13 +38,10 @@ export function AnnouncementSection() {
         <Divider kind="mandala" className="mx-auto mt-2 h-6 w-52" color="#B8893F" />
       </Reveal>
 
-      <div className="relative z-[3] mt-5">
-        <WeddingPhotoFrame photo={weddingImages.couple.main.src} label={weddingImages.couple.main.alt} />
-      </div>
-
       <Stagger className="relative z-[3] mt-6" delay={0.05}>
         <StaggerItem>
           <p className="font-cinzel text-[1.7rem] font-semibold leading-tight tracking-wide min-[380px]:text-[1.95rem]">{wedding.groomName}</p>
+          <p className="mt-1 font-display text-[1.05rem] italic text-gold-deep">({wedding.groomNickname})</p>
         </StaggerItem>
         <StaggerItem>
           <p className="font-display text-5xl italic leading-none text-gold" aria-label="and">
@@ -55,6 +50,7 @@ export function AnnouncementSection() {
         </StaggerItem>
         <StaggerItem>
           <p className="font-cinzel text-[1.7rem] font-semibold leading-tight tracking-wide min-[380px]:text-[1.95rem]">{wedding.brideName}</p>
+          <p className="mt-1 font-display text-[1.05rem] italic text-gold-deep">({wedding.brideNickname})</p>
         </StaggerItem>
         <StaggerItem>
           <Divider kind="diamonds" className="mx-auto mt-3 h-5 w-44" color="#B8893F" />

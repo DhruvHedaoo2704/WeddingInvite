@@ -8,6 +8,7 @@ import { weddingImages } from "./weddingImages";
 export interface PersonProfile {
   role: "groom" | "bride";
   fullName: string;
+  nickname: string;
   /** Two short, warm lines shown under the name */
   introLines: [string, string];
   /** Optional override; defaults to the central weddingImages entry */
@@ -17,6 +18,7 @@ export interface PersonProfile {
 export const groom: PersonProfile = {
   role: "groom",
   fullName: "Rahul Barapatre",
+  nickname: "Chetan",
   portrait: weddingImages.groom.main.src,
   introLines: [
     "With a heart full of kindness and a spirit full of dreams, Rahul brings warmth and happiness to everyone around him.",
@@ -27,6 +29,7 @@ export const groom: PersonProfile = {
 export const bride: PersonProfile = {
   role: "bride",
   fullName: "Nisha Dhakate",
+  nickname: "Ranu",
   portrait: weddingImages.bride.main.src,
   introLines: [
     "With grace in her heart and a smile that brightens every moment, Nisha brings beauty and happiness to the lives around her.",

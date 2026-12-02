@@ -62,6 +62,9 @@ export function ProfileSection({ person, theme }: { person: PersonProfile; theme
         >
           {person.fullName}
         </h2>
+        <p className="mt-1 font-display text-[1.05rem] italic" style={{ color: theme.accent }}>
+          ({person.nickname})
+        </p>
         <Divider kind="lotus" className="mx-auto mt-2 h-6 w-48" color={theme.dividerColor} />
       </Reveal>
 
