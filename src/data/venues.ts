@@ -26,7 +26,7 @@ export const venues: Venue[] = [
     id: "wedding-venue",
     label: "Wedding Venue",
     name: "Krishna Manglam Marriage Hall",
-    address: "JQXW+335, Mohgaon Road, Gawande Colony",
+    address: "Mohgaon Road, Gawande Colony",
     city: "Sausar",
     state: "Madhya Pradesh 480106",
     mapsUrl: "https://www.google.com/maps/place/Krishna+manglam+Marriage+Hall/@21.6476433,78.7952447,17z/data=!3m1!4b1!4m6!3m5!1s0x3bd5056afb697859:0x2b9f71fdb4dea81b!8m2!3d21.6476433!4d78.7952447!16s%2Fg%2F11fl9nqz_k?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
