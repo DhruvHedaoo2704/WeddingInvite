@@ -1,4 +1,4 @@
-import { BedDouble, MapPinned } from "lucide-react";
+import { MapPinned } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { DirectionsButton } from "@/components/Actions/Actions";
@@ -57,18 +57,6 @@ function VenueDetails({ venue }: { venue: Venue }) {
       <div className="mt-3 flex justify-center">
         <DirectionsButton venue={venue} variant="gold" />
       </div>
-
-      <dl className="mt-5 space-y-3 font-body text-[0.92rem]">
-        <div className="flex items-start gap-3.5">
-          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold bg-gold/15 text-gold-deep">
-            <BedDouble size={18} aria-hidden="true" />
-          </span>
-          <div>
-            <dt className="font-cinzel text-[10px] tracking-[0.26em] text-gold-deep">NEARBY LANDMARK</dt>
-            <dd className="mt-0.5 leading-snug text-maroon-deep/90">{venue.accommodation}</dd>
-          </div>
-        </div>
-      </dl>
 
     </div>
   );

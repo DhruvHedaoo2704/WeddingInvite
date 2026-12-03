@@ -95,6 +95,7 @@ function Portrait({
 
 /** Brothers / Sisters — a row of portrait slots with a coordinated staggered entrance. */
 function SiblingRow({ group }: { group: OrganizerGroup }) {
+  const isBrothers = group.id === "brothers";
   const count = Math.max(group.slots ?? 0, group.members.length);
   const slots: OrganizerMember[] = Array.from({ length: count }, (_, i) => group.members[i] ?? { name: "" });
   return (
@@ -103,11 +104,21 @@ function SiblingRow({ group }: { group: OrganizerGroup }) {
         <h3 className="font-display text-[1.7rem] italic leading-tight">{group.heading}</h3>
         <Divider kind="diamonds" className="mx-auto mt-1 h-5 w-36" color="#B8893F" />
       </Reveal>
-      <Stagger className="mt-3 flex items-start justify-center gap-2 min-[380px]:gap-4" delay={0.1} gap={0.18}>
+      <Stagger
+        className={`mt-3 flex items-start justify-center ${isBrothers ? "flex-wrap gap-x-2 gap-y-4 min-[380px]:gap-x-4" : "gap-2 min-[380px]:gap-4"}`}
+        delay={0.1}
+        gap={0.18}
+      >
         {slots.map((member, i) => (
           <StaggerItem key={`${group.id}-${i}`}>
             {member.photo ? (
-              <Portrait member={member} size={78} mask={false} />
+              <Portrait
+                member={member}
+                size={isBrothers ? 140 : 78}
+                height={isBrothers ? 190 : undefined}
+                ellipse={isBrothers}
+                mask={isBrothers}
+              />
             ) : (
               <p className="max-w-[9rem] pt-3 text-center font-display text-[1.02rem] italic leading-tight">{member.name}</p>
             )}

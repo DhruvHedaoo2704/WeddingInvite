@@ -88,9 +88,9 @@ export const weddingFamily: WeddingFamilyData = {
       heading: "Brothers",
       slots: 3,
       members: [
-        { name: "Rohit Barapatre", photo: "/images/events/organizer-brother-2.webp" },
-        { name: "Netin Barapatre", photo: "/images/events/organizer-brother-3.webp" },
-        { name: "Dhruv Hedaoo", photo: "/images/events/organizer-brother-1.webp" },
+        { name: "Rohit Barapatre", photo: "/images/events/rohit.webp" },
+        { name: "Netin Barapatre", photo: "/images/events/netin.webp" },
+        { name: "Dhruv Hedaoo", photo: "/images/events/dhruv.webp" },
       ],
     },
     sisters: {
