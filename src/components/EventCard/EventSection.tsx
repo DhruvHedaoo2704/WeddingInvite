@@ -1,6 +1,5 @@
 import { CalendarDays, ChevronsDown, Clock, MapPin, Shirt } from "lucide-react";
 import { useRef } from "react";
-import { AddToCalendar, DirectionsButton } from "@/components/Actions/Actions";
 import { Divider } from "@/components/Decor/Dividers";
 import { FloatingParticles } from "@/components/Decor/FloatingParticles";
 import { SceneSvg } from "@/components/Decor/SceneSvg";
@@ -12,7 +11,7 @@ import { VIEW } from "@/events/helpers";
 import { SaptapadiRow } from "@/events/Wedding/SaptapadiRow";
 import { useParallax } from "@/hooks/useParallax";
 import { venueLine } from "@/lib/maps";
-import { formatDay, formatLongDate, pad2, scrollToId } from "@/lib/utils";
+import { formatDay, formatLongDate, scrollToId } from "@/lib/utils";
 import { TransitionEdge } from "./TransitionEdge";
 import { WeddingPhotoFrame } from "./WeddingPhotoFrame";
 
@@ -37,8 +36,6 @@ export function EventSection({ event, next, afterColor = "#F8F0E4" }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   useParallax(frameRef, sectionRef, -26);
-  const total = 9;
-
   return (
     <section
       id={`event-${event.id}`}
@@ -54,9 +51,6 @@ export function EventSection({ event, next, afterColor = "#F8F0E4" }: Props) {
       <Reveal className="relative z-[3]">
         <p className="font-cinzel text-[10.5px] font-medium tracking-[0.34em]" style={{ color: theme.accent }}>
           ✦ {event.tagline.toUpperCase()} ✦
-        </p>
-        <p className="mt-1 font-cinzel text-[10px] tracking-[0.3em] opacity-75">
-          CEREMONY {pad2(event.number)} OF {pad2(total)}
         </p>
         <p lang="hi" className="mt-1 font-deva text-[1.3rem] font-semibold leading-[1.6]" style={{ color: theme.accent }}>
           {event.hindi}
@@ -139,11 +133,6 @@ export function EventSection({ event, next, afterColor = "#F8F0E4" }: Props) {
             </div>
           )}
         </div>
-      </Reveal>
-
-      <Reveal className="relative z-[3] mt-5 flex flex-col items-center gap-2 min-[420px]:flex-row min-[420px]:justify-center" delay={0.05}>
-        <DirectionsButton venue={venue} variant="gold" />
-        <AddToCalendar event={event} variant="outline" style={{ color: theme.ink }} />
       </Reveal>
 
       <Reveal className="relative z-[3] mt-5" delay={0.05}>

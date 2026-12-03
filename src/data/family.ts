@@ -71,7 +71,7 @@ export const weddingFamily: WeddingFamilyData = {
     name: "Nisha Dhakate",
     surname: "Dhakate",
     father: "Dhanraj Dhakate",
-    mother: "",
+    mother: "Parvati Dhakate, Saraswati Dhakate",
     residence: "Ward no. 10, Tehsil Sausar, District Pandhurna, Madhya Pradesh",
   },
   organizers: {
