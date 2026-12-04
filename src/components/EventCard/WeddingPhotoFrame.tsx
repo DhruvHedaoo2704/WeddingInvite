@@ -35,7 +35,7 @@ export function WeddingPhotoFrame({ photo, label, children, aspect = "9 / 11", c
   const showPhoto = !!photo && failedSrc !== photo;
 
   return (
-    <div ref={ref} className={`relative mx-auto w-full max-w-[340px] ${className ?? ""}`}>
+    <div ref={ref} className={`relative mx-auto w-full max-w-[300px] ${className ?? ""}`}>
       {/* thin outer golden border */}
       <div
         className="pointer-events-none absolute -inset-2 rounded-t-[999px] rounded-b-3xl border border-gold opacity-70"

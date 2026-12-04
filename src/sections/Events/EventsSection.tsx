@@ -13,7 +13,7 @@ export function EventsSection() {
     <div>
       <section
         id="events"
-        className="paper-grain relative overflow-hidden px-4 pb-12 pt-10 text-center"
+        className="paper-grain relative overflow-hidden px-4 pb-12 pt-4 text-center"
         style={{ background: "linear-gradient(180deg, #F8F0E4 0%, #F5E8D2 100%)", color: "#681C2D" }}
         aria-labelledby="events-title"
       >

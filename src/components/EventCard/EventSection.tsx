@@ -40,7 +40,7 @@ export function EventSection({ event, next, afterColor = "#F8F0E4" }: Props) {
     <section
       id={`event-${event.id}`}
       ref={sectionRef}
-      className="paper-grain relative overflow-hidden px-4 pb-12 pt-10 text-center"
+      className="paper-grain relative overflow-hidden px-4 pb-12 pt-2 text-center"
       style={{ background: `linear-gradient(180deg, ${theme.bgFrom} 0%, ${theme.bgTo} 100%)`, color: theme.ink }}
       aria-labelledby={`event-${event.id}-title`}
     >
@@ -64,7 +64,7 @@ export function EventSection({ event, next, afterColor = "#F8F0E4" }: Props) {
         <Divider kind={theme.divider} className="mx-auto mt-2 h-6 w-52" color={theme.accent} />
       </Reveal>
 
-      <div ref={frameRef} className="relative z-[3] mt-5">
+      <div ref={frameRef} className="relative z-[3] mt-3">
         <WeddingPhotoFrame photo={event.photo} label={`Photo from the ${event.name}`}>
           {Scene && (
             <SceneSvg viewBox={VIEW} className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
@@ -82,53 +82,53 @@ export function EventSection({ event, next, afterColor = "#F8F0E4" }: Props) {
 
       <Reveal className="relative z-[3] mt-5" delay={0.05}>
         <div
-          className="mx-auto max-w-[22rem] rounded-3xl px-4 py-4 text-left backdrop-blur-[2px]"
+          className="mx-auto max-w-[22rem] rounded-2xl px-3 py-3 text-left backdrop-blur-[2px]"
           style={{ background: theme.panel, border: `1px solid ${theme.accent2}`, boxShadow: `0 0 0 4px ${theme.accent2}22` }}
         >
-          <div className="grid grid-cols-2 gap-4">
-            <div className="flex items-start gap-2.5">
-              <CalendarDays size={18} className="mt-0.5 shrink-0" style={{ color: theme.accent }} aria-hidden="true" />
+          <div className="grid grid-cols-2 gap-x-3 gap-y-2">
+            <div className="flex items-start gap-2">
+              <CalendarDays size={16} className="mt-0.5 shrink-0" style={{ color: theme.accent }} aria-hidden="true" />
               <div>
                 <p className="font-cinzel text-[10px] tracking-[0.2em]" style={{ color: theme.muted }}>
                   {formatDay(event.date).toUpperCase()}
                 </p>
-                <time dateTime={event.date} className="font-body text-[0.92rem] font-semibold leading-snug">
+                <time dateTime={event.date} className="font-body text-[0.82rem] font-semibold leading-tight">
                   {formatLongDate(event.date)}
                 </time>
               </div>
             </div>
-            <div className="flex items-start gap-2.5">
-              <Clock size={18} className="mt-0.5 shrink-0" style={{ color: theme.accent }} aria-hidden="true" />
+            <div className="flex items-start gap-2">
+              <Clock size={16} className="mt-0.5 shrink-0" style={{ color: theme.accent }} aria-hidden="true" />
               <div>
                 <p className="font-cinzel text-[10px] tracking-[0.2em]" style={{ color: theme.muted }}>
                   TIME
                 </p>
-                <time dateTime={event.time} className="font-body text-[0.92rem] font-semibold">
+                <time dateTime={event.time} className="font-body text-[0.82rem] font-semibold leading-tight">
                   {event.timeLabel}
                 </time>
               </div>
             </div>
           </div>
 
-          <div className="mt-4 flex items-start gap-2.5 border-t pt-4" style={{ borderColor: `${theme.accent2}88` }}>
-            <MapPin size={18} className="mt-0.5 shrink-0" style={{ color: theme.accent }} aria-hidden="true" />
+          <div className="mt-2 flex items-start gap-2 border-t pt-2" style={{ borderColor: `${theme.accent2}88` }}>
+            <MapPin size={16} className="mt-0.5 shrink-0" style={{ color: theme.accent }} aria-hidden="true" />
             <div>
               <p className="font-cinzel text-[10px] tracking-[0.2em]" style={{ color: theme.muted }}>
                 VENUE
               </p>
-              <p className="font-body text-[0.95rem] font-semibold leading-snug">{venue.name}</p>
-              <address className="font-body text-[0.85rem] not-italic leading-snug opacity-85">{venueLine(venue)}</address>
+              <p className="font-body text-[0.84rem] font-semibold leading-tight">{venue.name}</p>
+              <address className="font-body text-[0.78rem] not-italic leading-tight opacity-85">{venueLine(venue)}</address>
             </div>
           </div>
 
           {event.dressCode && (
-            <div className="mt-4 flex items-start gap-2.5 border-t pt-4" style={{ borderColor: `${theme.accent2}88` }}>
-              <Shirt size={18} className="mt-0.5 shrink-0" style={{ color: theme.accent }} aria-hidden="true" />
+            <div className="mt-2 flex items-start gap-2 border-t pt-2" style={{ borderColor: `${theme.accent2}88` }}>
+              <Shirt size={16} className="mt-0.5 shrink-0" style={{ color: theme.accent }} aria-hidden="true" />
               <div>
                 <p className="font-cinzel text-[10px] tracking-[0.2em]" style={{ color: theme.muted }}>
                   DRESS CODE
                 </p>
-                <p className="font-body text-[0.9rem] leading-snug">{event.dressCode}</p>
+                <p className="font-body text-[0.82rem] leading-tight">{event.dressCode}</p>
               </div>
             </div>
           )}

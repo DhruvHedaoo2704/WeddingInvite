@@ -1,4 +1,4 @@
-import { useAnimate, useReducedMotion } from "motion/react";
+import { motion, useAnimate, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 import { easeOut } from "@/animations/variants";
 import { Lotus } from "@/components/Decor/Flora";
@@ -37,29 +37,45 @@ export function Envelope({ groomInitial, brideInitial, dateLabel, onOpenStart, o
       return;
     }
 
-    // 1) seal breaks in two halves
+    // 1) the seal parts, then the flap and invitation move together
     await Promise.all([
-      animate('[data-seal="l"]', { x: -20, y: 8, rotate: -24, opacity: 0 }, { duration: 0.42, ease: "easeOut" }),
-      animate('[data-seal="r"]', { x: 20, y: 8, rotate: 24, opacity: 0 }, { duration: 0.42, ease: "easeOut" }),
+      animate('[data-seal="l"]', { x: -24, y: 12, rotate: -30, scale: 0.78, opacity: 0 }, { duration: 0.5, ease: [0.16, 1, 0.3, 1] }),
+      animate('[data-seal="r"]', { x: 24, y: 12, rotate: 30, scale: 0.78, opacity: 0 }, { duration: 0.5, ease: [0.16, 1, 0.3, 1] }),
     ]);
 
-    // 2) flap opens, golden light blooms, card rises
-    window.setTimeout(() => setFlapZ(1), 300);
-    animate("[data-glow]", { opacity: [0, 1], scale: [0.5, 1.3] }, { duration: 0.9, ease: "easeOut" });
-    animate("[data-flap]", { rotateX: 180 }, { duration: 0.7, ease: [0.4, 0, 0.2, 1] });
-    await animate("[data-card]", { y: "-66%" }, { duration: 0.85, delay: 0.38, ease: easeOut });
+    // 2) open the flap as warm light spills out and the card lifts free
+    window.setTimeout(() => setFlapZ(1), 420);
+    await Promise.all([
+      animate("[data-glow]", { opacity: [0, 0.75, 1], scale: [0.45, 1, 1.35] }, { duration: 1.1, ease: easeOut }),
+      animate("[data-flap]", { rotateX: 180 }, { duration: 0.95, ease: [0.32, 0.72, 0, 1] }),
+      animate("[data-card]", { y: "-66%", scale: [1, 1.025, 1] }, { duration: 1.1, delay: 0.24, ease: easeOut }),
+    ]);
 
     // 3) cinematic zoom into the card while the page behind is revealed
+    await new Promise<void>((resolve) => window.setTimeout(resolve, 180));
     const card = scope.current?.querySelector<HTMLElement>("[data-card]");
     if (card) card.style.zIndex = "30";
     onRevealStart();
-    await animate("[data-card]", { scale: 4.4, y: "-34%", opacity: [1, 1, 0] }, { duration: 0.9, ease: [0.5, 0, 0.2, 1] });
+    await animate("[data-card]", { scale: 4.4, y: "-34%", opacity: [1, 1, 0] }, { duration: 1.05, ease: [0.5, 0, 0.2, 1] });
   };
 
   return (
-    <div className="relative mx-auto w-[min(86vw,340px)]" style={{ animation: started ? undefined : "envelopeFloat 6s ease-in-out infinite" }}>
+    <motion.div
+      className="relative mx-auto w-[min(86vw,340px)]"
+      animate={started ? { y: 0, rotate: 0 } : { y: [0, -10, 0], rotate: [-0.6, 0.6, -0.6] }}
+      transition={started
+        ? { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
+        : { duration: 6, repeat: Infinity, ease: "easeInOut" }}
+    >
       {/* ambient shadow */}
-      <div className="absolute -bottom-6 left-[8%] right-[8%] h-6 rounded-full bg-black/40 blur-xl" aria-hidden="true" />
+      <motion.div
+        className="absolute -bottom-6 left-[8%] right-[8%] h-6 rounded-full bg-black/40 blur-xl"
+        animate={started ? { scaleX: 1.2, opacity: 0.7 } : { scaleX: [1, 0.88, 1], opacity: [0.55, 0.75, 0.55] }}
+        transition={started
+          ? { duration: 0.45 }
+          : { duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        aria-hidden="true"
+      />
 
       <button
         type="button"
@@ -175,6 +191,6 @@ export function Envelope({ groomInitial, brideInitial, dateLabel, onOpenStart, o
           </span>
         </span>
       </button>
-    </div>
+    </motion.div>
   );
 }
