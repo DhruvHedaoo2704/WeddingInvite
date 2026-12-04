@@ -1,5 +1,4 @@
 import { useRef } from "react";
-import { WeddingPhotoFrame } from "@/components/EventCard/WeddingPhotoFrame";
 import { Divider } from "@/components/Decor/Dividers";
 import { Sprig } from "@/components/Decor/Flora";
 import { FloatingParticles } from "@/components/Decor/FloatingParticles";
@@ -23,8 +22,7 @@ export interface ProfileTheme {
 
 /**
  * Shared, deliberately minimal layout for "Meet the Groom" and "Meet the Bride":
- * photograph (same golden-arch frame + curtain reveal as the ceremonies), name,
- * and two warm lines. Nothing else.
+ * name and two warm lines, with a decorative botanical background.
  */
 export function ProfileSection({ person, theme }: { person: PersonProfile; theme: ProfileTheme }) {
   const leavesRef = useRef<HTMLDivElement>(null);
@@ -68,11 +66,7 @@ export function ProfileSection({ person, theme }: { person: PersonProfile; theme
         <Divider kind="lotus" className="mx-auto mt-2 h-6 w-48" color={theme.dividerColor} />
       </Reveal>
 
-      <div className="relative z-[3] mt-5">
-        <WeddingPhotoFrame photo={person.portrait} label={`Portrait of ${person.fullName}`} />
-      </div>
-
-      <Stagger className="relative z-[3] mx-auto mt-5 max-w-[21rem] space-y-1" delay={0.05} gap={0.14}>
+      <Stagger className="relative z-[3] mx-auto mt-3 max-w-[21rem] space-y-1" delay={0.05} gap={0.14}>
         <StaggerItem>
           <div className="mx-auto flex items-center justify-center gap-3" aria-hidden="true">
             <span className="h-px w-10" style={{ background: `${theme.accent}80` }} />

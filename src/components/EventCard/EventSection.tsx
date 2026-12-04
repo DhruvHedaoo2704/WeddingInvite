@@ -24,10 +24,7 @@ interface Props {
 
 /**
  * Reusable ceremony screen. Colours, particles and dividers come from the event's own
- * configuration (data/events.ts). The image area is the shared golden-arch photo frame
- * (WeddingPhotoFrame) with a curtain reveal — only Chandan & Mandap Pujan keep an
- * animated scene inside it; the other ceremonies show a clean empty frame (or a photo
- * when `photo` is set in data/events.ts).
+ * configuration (data/events.ts), with its photo or illustrated scene in the shared frame.
  */
 export function EventSection({ event, next, afterColor = "#F8F0E4" }: Props) {
   const { theme } = event;
@@ -40,10 +37,9 @@ export function EventSection({ event, next, afterColor = "#F8F0E4" }: Props) {
     <section
       id={`event-${event.id}`}
       ref={sectionRef}
-      className="paper-grain relative mx-auto w-full max-w-[36rem] snap-center overflow-hidden rounded-[2rem] border px-4 pb-12 pt-2 text-center shadow-xl"
+      className="paper-grain relative overflow-hidden px-4 pb-12 pt-2 text-center"
       style={{
         background: `linear-gradient(180deg, ${theme.bgFrom} 0%, ${theme.bgTo} 100%)`,
-        borderColor: `${theme.accent2}88`,
         color: theme.ink,
       }}
       aria-labelledby={`event-${event.id}-title`}
