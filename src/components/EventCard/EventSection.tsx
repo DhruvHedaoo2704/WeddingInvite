@@ -40,8 +40,12 @@ export function EventSection({ event, next, afterColor = "#F8F0E4" }: Props) {
     <section
       id={`event-${event.id}`}
       ref={sectionRef}
-      className="paper-grain relative overflow-hidden px-4 pb-12 pt-2 text-center"
-      style={{ background: `linear-gradient(180deg, ${theme.bgFrom} 0%, ${theme.bgTo} 100%)`, color: theme.ink }}
+      className="paper-grain relative mx-auto w-full max-w-[36rem] snap-center overflow-hidden rounded-[2rem] border px-4 pb-12 pt-2 text-center shadow-xl"
+      style={{
+        background: `linear-gradient(180deg, ${theme.bgFrom} 0%, ${theme.bgTo} 100%)`,
+        borderColor: `${theme.accent2}88`,
+        color: theme.ink,
+      }}
       aria-labelledby={`event-${event.id}-title`}
     >
       {theme.particles.map((p, i) => (
